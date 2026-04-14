@@ -5,6 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My Cara Mia, Will You Be My Valentine? 💖</title>
+  <!-- Confetti Library (required) -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1"></script>
   <style>
     * {
       margin: 0;
@@ -27,17 +29,9 @@
     }
 
     @keyframes gradientShift {
-      0% {
-        background-position: 0% 50%
-      }
-
-      50% {
-        background-position: 100% 50%
-      }
-
-      100% {
-        background-position: 0% 50%
-      }
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
     }
 
     .sparkle {
@@ -46,54 +40,41 @@
       height: 3px;
       background: white;
       border-radius: 50%;
-      opacity: .5;
+      opacity: 0.5;
       animation: twinkle 3s infinite ease-in-out;
     }
 
     @keyframes twinkle {
-
-      0%,
-      100% {
-        opacity: .2
-      }
-
-      50% {
-        opacity: 1
-      }
+      0%, 100% { opacity: 0.2; }
+      50% { opacity: 1; }
     }
 
     .heart {
       position: absolute;
       font-size: 18px;
-      opacity: .15;
+      opacity: 0.15;
       animation: floatUp 20s linear infinite;
     }
 
     @keyframes floatUp {
-      from {
-        transform: translateY(100vh)
-      }
-
-      to {
-        transform: translateY(-120vh)
-      }
+      from { transform: translateY(100vh); }
+      to { transform: translateY(-120vh); }
     }
 
     .glass {
-      background: rgba(255, 255, 255, .18);
+      background: rgba(255, 255, 255, 0.18);
       padding: 40px 25px;
       border-radius: 30px;
       text-align: center;
       width: 90%;
       max-width: 600px;
       backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, .3);
-      box-shadow: 0 25px 60px rgba(0, 0, 0, .2);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.2);
       z-index: 10;
-      transition: all .6s ease;
+      transition: all 0.6s ease;
     }
 
-    /* PHOTO STYLES */
     .photo-container {
       width: 140px;
       height: 140px;
@@ -128,29 +109,21 @@
       border-radius: 25px;
       font-weight: bold;
       cursor: pointer;
-      transition: transform .3s ease;
+      transition: transform 0.3s ease;
       position: relative;
     }
 
     #yesBtn {
       background: linear-gradient(45deg, #ff2e63, #ff8e6b);
       color: white;
-      box-shadow: 0 0 25px rgba(255, 46, 99, .8);
+      box-shadow: 0 0 25px rgba(255, 46, 99, 0.8);
       animation: pulse 2s infinite;
     }
 
     @keyframes pulse {
-      0% {
-        transform: scale(1);
-      }
-
-      50% {
-        transform: scale(1.08);
-      }
-
-      100% {
-        transform: scale(1);
-      }
+      0% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+      100% { transform: scale(1); }
     }
 
     #noBtn {
@@ -159,7 +132,7 @@
     }
 
     .hidden {
-      display: none
+      display: none;
     }
 
     #letterSection {
@@ -167,22 +140,17 @@
       inset: 0;
       padding: 80px 20px;
       overflow-y: auto;
-      background: rgba(0, 0, 0, .25);
+      background: rgba(0, 0, 0, 0.25);
       backdrop-filter: blur(8px);
       display: none;
       justify-content: center;
       z-index: -1;
-      opacity=0;
+      opacity: 0; /* FIXED: was 'opacity=0' */
     }
 
     @keyframes fadeIn {
-      from {
-        opacity: 0
-      }
-
-      to {
-        opacity: 1
-      }
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
 
     .letter {
@@ -201,17 +169,8 @@
     }
 
     @keyframes blink {
-
-      0%,
-      50%,
-      100% {
-        opacity: 1
-      }
-
-      25%,
-      75% {
-        opacity: 0
-      }
+      0%, 50%, 100% { opacity: 1; }
+      25%, 75% { opacity: 0; }
     }
 
     #foreverBtn {
@@ -224,7 +183,7 @@
       border-radius: 30px;
       cursor: pointer;
       display: none;
-      box-shadow: 0 0 25px rgba(255, 46, 99, .8);
+      box-shadow: 0 0 25px rgba(255, 46, 99, 0.8);
     }
 
     .ring {
@@ -238,20 +197,9 @@
     }
 
     @keyframes ringPop {
-      0% {
-        transform: translate(-50%, -50%) scale(0);
-        opacity: 0
-      }
-
-      50% {
-        transform: translate(-50%, -50%) scale(1.3);
-        opacity: 1
-      }
-
-      100% {
-        transform: translate(-50%, -50%) scale(1);
-        opacity: 0
-      }
+      0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+      50% { transform: translate(-50%, -50%) scale(1.3); opacity: 1; }
+      100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
     }
 
     .ringSparkle {
@@ -266,10 +214,7 @@
     }
 
     @keyframes sparkleBurst {
-      to {
-        transform: translate(var(--x), var(--y));
-        opacity: 0;
-      }
+      to { transform: translate(var(--x), var(--y)); opacity: 0; }
     }
   </style>
 </head>
@@ -280,19 +225,34 @@
     <source src="assets/music/I Wanna Be Yours.mp3" type="audio/mpeg">
   </audio>
 
+  <!-- Background sparkles & hearts (generated) -->
   <script>
-    // Generate background effects
-    for (let i = 0; i < 40; i++) {
-      const s = document.createElement("div"); s.className = "sparkle"; s.style.left = Math.random() * 100 + "vw"; s.style.top = Math.random() * 100 + "vh"; s.style.animationDelay = Math.random() * 3 + "s"; document.body.appendChild(s);
-    }
-    for (let i = 0; i < 8; i++) {
-      const h = document.createElement("div"); h.className = "heart"; h.innerText = "💖"; h.style.left = Math.random() * 100 + "vw"; h.style.animationDelay = Math.random() * 10 + "s"; document.body.appendChild(h);
-    }
+    (function() {
+      for (let i = 0; i < 40; i++) {
+        const s = document.createElement("div");
+        s.className = "sparkle";
+        s.style.left = Math.random() * 100 + "vw";
+        s.style.top = Math.random() * 100 + "vh";
+        s.style.animationDelay = Math.random() * 3 + "s";
+        document.body.appendChild(s);
+      }
+      for (let i = 0; i < 8; i++) {
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.innerText = "💖";
+        h.style.left = Math.random() * 100 + "vw";
+        h.style.animationDelay = Math.random() * 10 + "s";
+        document.body.appendChild(h);
+      }
+    })();
   </script>
 
+  <!-- Main Card -->
   <div class="glass" id="mainCard">
     <div class="photo-container">
-      <img src="assets/image/pic.jpg" alt="Our Photo" class="profile-photo">
+      <!-- Replace with your actual image or keep placeholder for testing -->
+      <img src="https://picsum.photos/140/140?random" alt="Our Photo" class="profile-photo">
+      <!-- Original path: <img src="assets/image/pic.jpg" alt="Our Photo" class="profile-photo"> -->
     </div>
     <h1>Will You Be My Valentine? 💖</h1>
     <div class="buttons">
@@ -301,173 +261,180 @@
     </div>
   </div>
 
+  <!-- Letter Section (hidden initially) -->
   <div id="letterSection" class="hidden">
     <div class="letter" id="letterContainer"></div>
   </div>
 
   <script>
-    const yesBtn = document.getElementById("yesBtn");
-    const noBtn = document.getElementById("noBtn");
-    const mainCard = document.getElementById("mainCard");
-    const letterSection = document.getElementById("letterSection");
-    const letterContainer = document.getElementById("letterContainer");
-    const bgMusic = document.getElementById("bgMusic");
+    (function(){
+      "use strict";
 
-    let yesScale = 1;
-    let noScale = 1;
-    const noTexts = [
-  "Are you sure? 🥺", 
-  "Don't do that...", 
-  "Think again 💔", 
-  "Please...", 
-  "Try yes ❤️", 
-  "Remember the times we shared", 
-  "You're breaking my heart 💔",
-  "Wait, let's talk about this! ✋",
-  "Is that your final answer? 🧐",
-  "I'll be very sad... ☁️",
-  "What if I say please? 🥺",
-  "Error: 'No' button is malfunctioning 🛠️",
-  "You're clicking the wrong one! ⬅️",
-  "I'm gonna cry... 😭",
-  "But we're so good together! ✨",
-  "Don't be a meanie! 😋",
-  "I’ll give you a cookie! 🍪",
-  "Look how big the YES button is getting! ↗️",
-  "Just one tiny click on the left? 👉👈"
-];
+      const yesBtn = document.getElementById("yesBtn");
+      const noBtn = document.getElementById("noBtn");
+      const mainCard = document.getElementById("mainCard");
+      const letterSection = document.getElementById("letterSection");
+      const letterContainer = document.getElementById("letterContainer");
+      const bgMusic = document.getElementById("bgMusic");
 
-    noBtn.addEventListener("click", (e) => {
-      e.preventDefault();
-      // changes the text in order
-      noBtn.textContent = noTexts[noIndex];
-      
-      yesScale += .15;
-      noScale -= .1;
-      if (noScale < .4) noScale = .4;
-      yesBtn.style.transform = `scale(${yesScale})`;
-      noBtn.style.transform = `scale(${noScale})`;
-      //noBtn.textContent = noTexts[Math.floor(Math.random() * noTexts.length)];
-    });
+      let yesScale = 1;
+      let noScale = 1;
+      let noIndex = 0; // ✅ FIX: Added missing variable
 
-    yesBtn.addEventListener("click", () => {
-      // plays music
-      bgMusic.play().catch(e => console.log("Audio play blocked:", e));
+      const noTexts = [
+        "Are you sure? 🥺", 
+        "Don't do that...", 
+        "Think again 💔", 
+        "Please...", 
+        "Try yes ❤️", 
+        "Remember the times we shared", 
+        "You're breaking my heart 💔",
+        "Wait, let's talk about this! ✋",
+        "Is that your final answer? 🧐",
+        "I'll be very sad... ☁️",
+        "What if I say please? 🥺",
+        "Error: 'No' button is malfunctioning 🛠️",
+        "You're clicking the wrong one! ⬅️",
+        "I'm gonna cry... 😭",
+        "But we're so good together! ✨",
+        "Don't be a meanie! 😋",
+        "I’ll give you a cookie! 🍪",
+        "Look how big the YES button is getting! ↗️",
+        "Just one tiny click on the left? 👉👈"
+      ];
 
-      // fire the confetti
-      confetti({
-        particleCount: 150,
-        spread: 70,
-        origin: { y: 0.6 },
-        colors: ['#ff2e63', '#ff8e6b', '#ffd166', '#ffffff']
-      });
-
-       // 3. Side Cannons (delayed for effect)
-      setTimeout(() => {
-        const duration = 3 * 1000;
-        const end = Date.now() + duration;
+      // No button: cycle through messages, grow YES, shrink NO
+      noBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        noBtn.textContent = noTexts[noIndex];
+        noIndex = (noIndex + 1) % noTexts.length;
         
-        (function frame() {
-          confetti({
-            particleCount: 3,
-            angle: 60,
-            spread: 55,
-            origin: { x: 0 },
-            colors: ['#ff2e63', '#ff8e6b']
-          });
-          confetti({
-            particleCount: 3,
-            angle: 120,
-            spread: 55,
-            origin: { x: 1 },
-            colors: ['#ff2e63', '#ff8e6b']
-          });
-          
-          if (Date.now() < end) {
-            requestAnimationFrame(frame);
-          }
-        }());
-      }, 200);
-
-      // transition to letter
-      mainCard.style.opacity = "0";
-      setTimeout(() => {
-        mainCard.classList.add("hidden");
-        letterSection.style.display = "flex"; // Show it
-        letterSection.style.zIndex = "100";   // Bring to front
-        letterSection.style.opacity = "1";    // Fade in
-        startLetter();
-      }, 600);
-    });
-
-    const noteLines = [
-      "TO CARA MIA 💖",
-      "On a day that speaks of love, my heart ofcourse rests entirely with you.",
-      "But for me, Valentine is less about the grand gesture it suggests,",
-      "And more about pausing to consciously honour the miraculous, constant light you are in my life.",
-      "You are the person my thoughts seek first, and my quietest gratitude is for you.",
-      "I want you to know, deeply and truly, the impact you have on my world.",
-      "What we have is the poetry I always hoped to find, written not just in words,",
-      "But in the rhythm of our shared breaths and the comfort of our silence.",
-      "You transform ordinary moments into treasures.",
-      "Thank you for being my sanctuary and my most beautiful spark.",
-      "My life is infinitely more alive because YOU are in it.",
-      "YOU are my partner, my muse, and my home.",
-      "Today, and every day, I choose you. I LOVE you.",
-      "Yours, always and completely,",
-      "And I will keep choosing you.",
-      "Forever. 💍"
-    ];
-
-    async function startLetter() {
-      for (const line of noteLines) {
-        await typeLine(line);
-        await new Promise(r => setTimeout(r, 700));
-      }
-      const foreverBtn = document.createElement("button");
-      foreverBtn.id = "foreverBtn";
-      foreverBtn.textContent = "Forever 💍";
-      letterContainer.appendChild(foreverBtn);
-      foreverBtn.style.display = "block";
-      foreverBtn.addEventListener("click", ringSparkleEffect);
-    }
-
-    function typeLine(text) {
-      return new Promise(resolve => {
-        const p = document.createElement("p");
-        letterContainer.appendChild(p);
-        let i = 0;
-        const cursor = document.createElement("span");
-        cursor.className = "cursor";
-        p.appendChild(cursor);
-        const typing = setInterval(() => {
-          if (i < text.length) {
-            p.insertBefore(document.createTextNode(text[i]), cursor);
-            i++;
-            letterSection.scrollTop = letterSection.scrollHeight;
-          } else {
-            clearInterval(typing);
-            cursor.remove();
-            resolve();
-          }
-        }, 30);
+        yesScale += 0.15;
+        noScale -= 0.1;
+        if (noScale < 0.4) noScale = 0.4;
+        yesBtn.style.transform = `scale(${yesScale})`;
+        noBtn.style.transform = `scale(${noScale})`;
       });
-    }
 
-    function ringSparkleEffect() {
-      const ring = document.createElement("div");
-      ring.className = "ring"; ring.textContent = "💍";
-      document.body.appendChild(ring);
-      setTimeout(() => ring.remove(), 1000);
-      for (let i = 0; i < 25; i++) {
-        const spark = document.createElement("div");
-        spark.className = "ringSparkle";
-        spark.style.setProperty("--x", (Math.random() * 300 - 150) + "px");
-        spark.style.setProperty("--y", (Math.random() * 300 - 150) + "px");
-        document.body.appendChild(spark);
-        setTimeout(() => spark.remove(), 1000);
+      // Yes button: play music, confetti, show letter
+      yesBtn.addEventListener("click", () => {
+        // Play music (may require user interaction)
+        bgMusic.play().catch(e => console.log("Audio play blocked:", e));
+
+        // Confetti blast
+        confetti({
+          particleCount: 150,
+          spread: 70,
+          origin: { y: 0.6 },
+          colors: ['#ff2e63', '#ff8e6b', '#ffd166', '#ffffff']
+        });
+
+        // Side cannons (delayed)
+        setTimeout(() => {
+          const duration = 3 * 1000;
+          const end = Date.now() + duration;
+          (function frame() {
+            confetti({
+              particleCount: 3,
+              angle: 60,
+              spread: 55,
+              origin: { x: 0 },
+              colors: ['#ff2e63', '#ff8e6b']
+            });
+            confetti({
+              particleCount: 3,
+              angle: 120,
+              spread: 55,
+              origin: { x: 1 },
+              colors: ['#ff2e63', '#ff8e6b']
+            });
+            if (Date.now() < end) requestAnimationFrame(frame);
+          }());
+        }, 200);
+
+        // Transition to letter
+        mainCard.style.opacity = "0";
+        setTimeout(() => {
+          mainCard.classList.add("hidden");
+          letterSection.style.display = "flex";
+          letterSection.style.zIndex = "100";
+          letterSection.style.opacity = "1";
+          startLetter();
+        }, 600);
+      });
+
+      // Letter content
+      const noteLines = [
+        "TO CARA MIA 💖",
+        "On a day that speaks of love, my heart of course rests entirely with you.",
+        "But for me, Valentine is less about the grand gesture it suggests,",
+        "And more about pausing to consciously honour the miraculous, constant light you are in my life.",
+        "You are the person my thoughts seek first, and my quietest gratitude is for you.",
+        "I want you to know, deeply and truly, the impact you have on my world.",
+        "What we have is the poetry I always hoped to find, written not just in words,",
+        "But in the rhythm of our shared breaths and the comfort of our silence.",
+        "You transform ordinary moments into treasures.",
+        "Thank you for being my sanctuary and my most beautiful spark.",
+        "My life is infinitely more alive because YOU are in it.",
+        "YOU are my partner, my muse, and my home.",
+        "Today, and every day, I choose you. I LOVE you.",
+        "Yours, always and completely,",
+        "And I will keep choosing you.",
+        "Forever. 💍"
+      ];
+
+      async function startLetter() {
+        for (const line of noteLines) {
+          await typeLine(line);
+          await new Promise(r => setTimeout(r, 700));
+        }
+        const foreverBtn = document.createElement("button");
+        foreverBtn.id = "foreverBtn";
+        foreverBtn.textContent = "Forever 💍";
+        letterContainer.appendChild(foreverBtn);
+        foreverBtn.style.display = "block";
+        foreverBtn.addEventListener("click", ringSparkleEffect);
       }
-    }
+
+      function typeLine(text) {
+        return new Promise(resolve => {
+          const p = document.createElement("p");
+          letterContainer.appendChild(p);
+          let i = 0;
+          const cursor = document.createElement("span");
+          cursor.className = "cursor";
+          p.appendChild(cursor);
+          const typing = setInterval(() => {
+            if (i < text.length) {
+              p.insertBefore(document.createTextNode(text[i]), cursor);
+              i++;
+              letterSection.scrollTop = letterSection.scrollHeight;
+            } else {
+              clearInterval(typing);
+              cursor.remove();
+              resolve();
+            }
+          }, 30);
+        });
+      }
+
+      function ringSparkleEffect() {
+        const ring = document.createElement("div");
+        ring.className = "ring";
+        ring.textContent = "💍";
+        document.body.appendChild(ring);
+        setTimeout(() => ring.remove(), 1000);
+        for (let i = 0; i < 25; i++) {
+          const spark = document.createElement("div");
+          spark.className = "ringSparkle";
+          spark.style.setProperty("--x", (Math.random() * 300 - 150) + "px");
+          spark.style.setProperty("--y", (Math.random() * 300 - 150) + "px");
+          document.body.appendChild(spark);
+          setTimeout(() => spark.remove(), 1000);
+        }
+      }
+
+    })();
   </script>
 </body>
 
